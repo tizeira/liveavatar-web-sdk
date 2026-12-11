@@ -149,3 +149,38 @@ Created `.claude/` structure:
 2. Terminar diseno de telemetria y construirla (clave para el bug 'habla sola').
 3. Mergear PR #14 a prod cuando QA de verde.
 4. Cerrar/rebasar PR #12 y #4.
+
+---
+
+## Sesion 2026-12-11 — Rama Velora / Victoria (copia de Clara para tienda de prueba)
+
+Rama: claude/epic-mccarthy-jy4o3j (basada en codex/clara-candidate-2026-09-28, NO en master:
+master no tiene agent-tools ni sync de catalogo).
+
+### Hecho
+- src/brand.ts: nombre de asesora (Victoria), tienda (Velora), URLs, WhatsApp, usuarios demo,
+  nombre de la tool de guardado. Todo lo visible sale de ahi / de NEXT_PUBLIC_*.
+- Textos de UI en espanol neutro (sin voseo). Sin referencias a BST en app/src/scripts/ops.
+- WhatsAppHandoff: pildora en la llamada + boton en el resumen. Oculto si falta
+  NEXT_PUBLIC_WHATSAPP_NUMBER (numero y horario AUN NO DEFINIDOS).
+- Avatares por defecto eliminados de app/api/secrets.ts; start-custom-session devuelve
+  HEYGEN_AVATAR_ID_MISSING si no hay HEYGEN_AVATAR_ID_DESKTOP/MOBILE.
+- Assets BST borrados (clara-logo.png, backgrounds/desktop.png y mobile.png).
+- shopify-templates: page.victoria.liquid con dominios placeholder; v2/debug borrados.
+- ops/elevenlabs/victoria/: system-prompt.md, knowledge-base.md (borrador), README.md.
+  Tool templates renombrados a velora-*. El agente de ElevenLabs NO fue creado (pedido explicito).
+
+### Verificado
+- pnpm build, typecheck, lint: PASS. pnpm test: 244 PASS, 3 skipped (integracion Neon).
+- Chromium (design_preview welcome/call/access/limited/summary, movil y desktop): sin textos
+  Clara/Beta, sin errores de pagina, enlace wa.me correcto con numero de prueba.
+
+### NO verificado
+- Sesion real de voz/avatar de punta a punta (no hay agente, avatares ni claves de Velora).
+  Ninguna feature marcada passes:true.
+
+### Pendiente antes de trafico
+1. Numero de WhatsApp y horario -> env + knowledge-base.md.
+2. Avatares HeyGen propios y voz/agente ElevenLabs de Victoria (ver ops/elevenlabs/victoria/README.md).
+3. Los 3 productos de la tienda Velora estan en DRAFT: el sync solo trae status:active.
+4. Proyecto Vercel, Neon y KV propios (el catalogo es single-tenant, reemplazo total).

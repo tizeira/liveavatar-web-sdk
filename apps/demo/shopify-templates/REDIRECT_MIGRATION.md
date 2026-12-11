@@ -1,14 +1,14 @@
 # Migración iframe → redirect + última compra
 
 Dos cambios manuales (no son código del repo): el tema Liquid de Shopify y el
-system prompt del agente en ElevenLabs. Aplicalos para que Clara salude a los
+system prompt del agente en ElevenLabs. Aplicalos para que Victoria salude a los
 clientes que recién compraron, por nombre y producto.
 
 ---
 
-## 1. Shopify theme — `page.clara.liquid`
+## 1. Shopify theme — `page.victoria.liquid`
 
-Editar la plantilla `page.clara` (Online Store → Themes → Edit code → Templates).
+Editar la plantilla `page.victoria` (Online Store → Themes → Edit code → Templates).
 
 ### 1a. Agregar params de última compra
 
@@ -35,11 +35,11 @@ Reemplazar todo el bloque `<iframe ...></iframe>` por:
   window.location.replace({{ widget_url | json }});
 </script>
 <noscript>
-  <a href="{{ widget_url }}">Continuar a Clara</a>
+  <a href="{{ widget_url }}">Continuar a Victoria</a>
 </noscript>
 ```
 
-El `<div class="clara-loading">` se mantiene como pantalla intermedia mientras
+El `<div class="victoria-loading">` se mantiene como pantalla intermedia mientras
 ocurre el redirect. El `customer_id` sigue siendo el único campo firmado por
 HMAC (los datos de compra van sin firmar; riesgo aceptado por ser cosméticos).
 
@@ -50,7 +50,7 @@ cualquier plan de Shopify).
 
 ---
 
-## 2. ElevenLabs — system prompt del agente `clara-ai`
+## 2. ElevenLabs — system prompt del agente `victoria-ai`
 
 Agregar al system prompt del agente (`agent_6901kc9x6f16e0gb7gbwhjk4514r`):
 
@@ -69,9 +69,9 @@ silencioso, lo que evita que el saludo se corte por el warm-up de WebRTC.
 
 ## 3. Verificación
 
-1. Login en la tienda como cliente con ≥1 orden → click "Hablá con Clara".
+1. Login en la tienda como cliente con ≥1 orden → click "Hablá con Victoria".
 2. Confirmar redirect full-page (no iframe) con `last_order_product` en la URL.
 3. En la consola del browser: `[EL-CMD] Sending contextual_update` incluye el
    producto, y el trigger `[START]` se dispara.
-4. Clara saluda por nombre + menciona el producto, sin decir "[START]".
+4. Victoria saluda por nombre + menciona el producto, sin decir "[START]".
 5. Cliente con 0 órdenes → saludo genérico, sin mención de compra.

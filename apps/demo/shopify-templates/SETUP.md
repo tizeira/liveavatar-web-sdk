@@ -2,7 +2,7 @@
 
 ## Resumen
 
-Clara se integra con Shopify mediante un iframe que recibe datos del cliente autenticado.
+Victoria se integra con Shopify mediante un iframe que recibe datos del cliente autenticado.
 La seguridad se garantiza con HMAC-SHA256 para evitar suplantación de identidad.
 
 ## Arquitectura
@@ -11,7 +11,7 @@ La seguridad se garantiza con HMAC-SHA256 para evitar suplantación de identidad
 ┌─────────────────────────────────────────────────────────────────────┐
 │  SHOPIFY (Liquid Template)                                          │
 │                                                                     │
-│  1. Cliente visita /pages/clara                                     │
+│  1. Cliente visita /pages/victoria                                     │
 │  2. Liquid detecta si está logueado (customer object)               │
 │  3. Genera HMAC: customer_id | hmac_sha256: secret                  │
 │  4. Construye URL con params                                        │
@@ -21,7 +21,7 @@ La seguridad se garantiza con HMAC-SHA256 para evitar suplantación de identidad
 ┌─────────────────────────────────────────────────────────────────────┐
 │  URL GENERADA                                                       │
 │                                                                     │
-│  https://clara.betaskintech.com/                                    │
+│  https://DOMINIO-DE-VICTORIA.example/                                    │
 │    ?customer_id=12345678                                            │
 │    &shopify_token=a1b2c3d4e5f6...                                   │
 │    &first_name=María                                                │
@@ -32,13 +32,13 @@ La seguridad se garantiza con HMAC-SHA256 para evitar suplantación de identidad
                               │
                               ▼
 ┌─────────────────────────────────────────────────────────────────────┐
-│  CLARA (Next.js)                                                    │
+│  VICTORIA (Next.js)                                                 │
 │                                                                     │
 │  1. page.tsx detecta shopify_token en URL                           │
 │  2. Llama a /api/shopify-customer con los params                    │
 │  3. API valida HMAC (timing-safe comparison)                        │
 │  4. API verifica orders > 0                                         │
-│  5. Si válido → muestra Clara personalizada                         │
+│  5. Si válido → muestra Victoria personalizada                         │
 │  6. Si inválido → muestra error                                     │
 └─────────────────────────────────────────────────────────────────────┘
 ```
@@ -70,11 +70,11 @@ Ejemplo de output:
 
 En **Project Settings → Environment Variables**:
 
-| Variable                     | Valor                        | Nota                          |
-| ---------------------------- | ---------------------------- | ----------------------------- |
-| `SHOPIFY_STORE_DOMAIN`       | `betaskintech.myshopify.com` | Sin https://                  |
-| `SHOPIFY_ADMIN_ACCESS_TOKEN` | `shpat_xxxxx`                | De tu app privada             |
-| `SHOPIFY_HMAC_SECRET`        | `6d0a5094b3037...`           | **Mismo valor que metafield** |
+| Variable                     | Valor                     | Nota                          |
+| ---------------------------- | ------------------------- | ----------------------------- |
+| `SHOPIFY_STORE_DOMAIN`       | `17eqcp-x1.myshopify.com` | Sin https://                  |
+| `SHOPIFY_ADMIN_ACCESS_TOKEN` | `shpat_xxxxx`             | De tu app privada             |
+| `SHOPIFY_HMAC_SECRET`        | `6d0a5094b3037...`        | **Mismo valor que metafield** |
 
 ### 4. Crear Template en Shopify
 
@@ -82,54 +82,54 @@ En **Project Settings → Environment Variables**:
 2. En **Templates**, click **Add a new template**
 3. Seleccionar:
    - Type: `page`
-   - Name: `clara`
-4. Copiar contenido de `page.clara.liquid`
+   - Name: `victoria`
+4. Copiar contenido de `page.victoria.liquid`
 5. Guardar
 
 ### 5. Crear Página
 
 1. Ve a **Online Store → Pages → Add page**
 2. Configurar:
-   - **Title**: Clara - Asesora Virtual
-   - **Template**: page.clara
-   - **Handle**: clara (URL será /pages/clara)
+   - **Title**: Victoria - Asesora virtual
+   - **Template**: page.victoria
+   - **Handle**: victoria (URL será /pages/victoria)
 3. Guardar
 
 ## URLs por Ambiente
 
-| Ambiente       | Clara URL                | Shopify URL                      | Template                                          |
-| -------------- | ------------------------ | -------------------------------- | ------------------------------------------------- |
-| **Production** | clara.betaskintech.com   | betaskintech.cl/pages/clara      | `clara_domain = 'https://clara.betaskintech.com'` |
-| **Testing**    | testers.betaskintech.com | betaskintech.cl/pages/clara-test | Cambiar `clara_domain` en template                |
+| Ambiente       | Victoria URL                | Shopify URL                                 | Template                                                  |
+| -------------- | --------------------------- | ------------------------------------------- | --------------------------------------------------------- |
+| **Production** | DOMINIO-DE-VICTORIA.example | 17eqcp-x1.myshopify.com/pages/victoria      | `victoria_domain = 'https://DOMINIO-DE-VICTORIA.example'` |
+| **Testing**    | PREVIEW-DE-VICTORIA.example | 17eqcp-x1.myshopify.com/pages/victoria-test | Cambiar `victoria_domain` en template                     |
 
 ## Flujos de Usuario
 
 ### Flujo A: Desde Shopify (cliente logueado)
 
 ```
-1. Cliente entra a betaskintech.cl/pages/clara
+1. Cliente entra a 17eqcp-x1.myshopify.com/pages/victoria
 2. Shopify detecta sesión activa
 3. Liquid genera URL con token HMAC
-4. Clara valida token y muestra agente personalizado
+4. Victoria valida token y muestra agente personalizado
    → "¡Hola María! Veo que ya has comprado con nosotros..."
 ```
 
 ### Flujo B: Desde Shopify (anónimo)
 
 ```
-1. Visitante entra a betaskintech.cl/pages/clara
+1. Visitante entra a 17eqcp-x1.myshopify.com/pages/victoria
 2. Shopify no tiene sesión
-3. URL sin token: clara.betaskintech.com/
-4. Clara muestra pantalla de verificación
+3. URL sin token: DOMINIO-DE-VICTORIA.example/
+4. Victoria muestra pantalla de verificación
    → "Ingresa tu email de compra para continuar"
 ```
 
 ### Flujo C: Acceso directo
 
 ```
-1. Usuario entra directamente a clara.betaskintech.com
+1. Usuario entra directamente a DOMINIO-DE-VICTORIA.example
 2. Sin params de Shopify
-3. Clara muestra login
+3. Victoria muestra login
    → Google Sign In o verificación por email
 ```
 
@@ -143,7 +143,7 @@ El token se genera así en Liquid:
 assign shopify_token = customer_id | hmac_sha256: hmac_secret
 ```
 
-Clara lo valida así:
+Victoria lo valida así:
 
 ```typescript
 const expected = crypto
@@ -157,7 +157,7 @@ crypto.timingSafeEqual(Buffer.from(token), Buffer.from(expected));
 
 ### Por qué es seguro
 
-1. **Sin secreto, no hay token válido**: Solo Shopify y Clara conocen el secreto
+1. **Sin secreto, no hay token válido**: Solo Shopify y Victoria conocen el secreto
 2. **Timing-safe**: Previene ataques de timing para adivinar el token
 3. **Por request**: Cada URL tiene token único basado en customer_id
 4. **No expira**: Pero solo funciona para ese customer_id específico

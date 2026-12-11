@@ -1,22 +1,22 @@
 {% comment %}
-  Template para página de Clara integrada con Shopify
-  URL: /pages/clara
+  Template para página de Victoria integrada con Shopify
+  URL: /pages/victoria
 
   Dominios:
-  - Production: https://clara.betaskintech.com
-  - Develop: https://testers.betaskintech.com
+  - Production: https://DOMINIO-DE-VICTORIA.example
+  - Develop: https://PREVIEW-DE-VICTORIA.example
 
   Instalación:
   1. Shopify Admin → Online Store → Themes → Edit code
-  2. Templates → Add template → Type: page → Name: clara
+  2. Templates → Add template → Type: page → Name: victoria
   3. Pegar este código
-  4. Crear página en Pages → Add page → Template: page.clara
+  4. Crear página en Pages → Add page → Template: page.victoria
 {% endcomment %}
 
 <style>
   html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
 
-  .clara-page-wrapper {
+  .victoria-page-wrapper {
     height: 100vh;
     width: 100vw;
     position: fixed;
@@ -27,14 +27,14 @@
     z-index: 9999;
   }
 
-  #clara-iframe {
+  #victoria-iframe {
     width: 100%;
     height: 100%;
     border: none;
     display: block;
   }
 
-  .clara-loading {
+  .victoria-loading {
     position: absolute;
     top: 0;
     left: 0;
@@ -50,12 +50,12 @@
     z-index: 10;
   }
 
-  .clara-loading.hidden {
+  .victoria-loading.hidden {
     opacity: 0;
     pointer-events: none;
   }
 
-  .clara-spinner {
+  .victoria-spinner {
     width: 50px;
     height: 50px;
     border: 4px solid rgba(255,255,255,0.3);
@@ -70,11 +70,11 @@
   }
 </style>
 
-<div class="clara-page-wrapper">
+<div class="victoria-page-wrapper">
 
-  <div class="clara-loading" id="clara-loading">
-    <div class="clara-spinner"></div>
-    <p>Cargando Clara...</p>
+  <div class="victoria-loading" id="victoria-loading">
+    <div class="victoria-spinner"></div>
+    <p>Cargando Victoria...</p>
     <p style="font-size: 14px; opacity: 0.8;">Tu asesora virtual de skincare</p>
   </div>
 
@@ -82,10 +82,10 @@
     # ═══════════════════════════════════════════════════════════════
     # CONFIGURACIÓN - TESTING (develop branch)
     # ═══════════════════════════════════════════════════════════════
-    assign clara_domain = 'https://testers.betaskintech.com'
+    assign victoria_domain = 'https://PREVIEW-DE-VICTORIA.example'
 
     # Para PRODUCCIÓN (master branch) descomentar:
-    # assign clara_domain = 'https://clara.betaskintech.com'
+    # assign victoria_domain = 'https://DOMINIO-DE-VICTORIA.example'
 
     # ═══════════════════════════════════════════════════════════════
     # PASO 1: Obtener HMAC secret del metafield de la tienda
@@ -111,7 +111,7 @@
       # ═══════════════════════════════════════════════════════════════
       # PASO 4: Construir URL con datos del cliente
       # ═══════════════════════════════════════════════════════════════
-      assign widget_url = clara_domain
+      assign widget_url = victoria_domain
       assign widget_url = widget_url | append: '?clara_v=2&customer_id=' | append: customer_id
       assign widget_url = widget_url | append: '&orders_count=' | append: orders_count
       assign widget_url = widget_url | append: '&issued_at=' | append: issued_at
@@ -122,15 +122,15 @@
       endif
 
     else
-      # Usuario anónimo - Clara mostrará pantalla de verificación
-      assign widget_url = clara_domain
+      # Usuario anónimo - Victoria mostrará pantalla de verificación
+      assign widget_url = victoria_domain
     endif
   -%}
 
   <iframe
     src="{{ widget_url }}"
-    id="clara-iframe"
-    title="Clara - Asesora Virtual de Skincare"
+    id="victoria-iframe"
+    title="Victoria - Asesora virtual de Vélora"
     allow="microphone; camera; autoplay; encrypted-media; fullscreen; display-capture"
     allowfullscreen
     loading="eager">
@@ -139,8 +139,8 @@
 
 <script>
   (function() {
-    var iframe = document.getElementById('clara-iframe');
-    var loading = document.getElementById('clara-loading');
+    var iframe = document.getElementById('victoria-iframe');
+    var loading = document.getElementById('victoria-loading');
 
     if (iframe && loading) {
       iframe.addEventListener('load', function() {

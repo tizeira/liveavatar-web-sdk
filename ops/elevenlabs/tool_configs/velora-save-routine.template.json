@@ -1,16 +1,16 @@
 {
   "tool_config": {
     "type": "webhook",
-    "name": "guardar_rutina_clara",
-    "description": "Guarda el resumen y la rutina acordada. Llamar una sola vez al cerrar la consulta, después de confirmar con la persona los pasos. Los product_handle deben provenir exactamente de buscar_productos_shopify.",
+    "name": "guardar_rutina_velora",
+    "description": "Guarda el resumen y la rutina acordada. Llamar una sola vez al cerrar la consulta, después de confirmar con la persona los pasos. Los product_handle deben provenir exactamente de buscar_productos_velora.",
     "response_timeout_secs": 15,
     "api_schema": {
-      "url": "https://testers.betaskintech.com/api/agent-tools/save-routine",
+      "url": "https://DOMINIO-DE-VICTORIA.example/api/agent-tools/save-routine",
       "method": "POST",
       "content_type": "application/json",
       "request_headers": {
         "Authorization": {
-          "secret_id": "<ELEVENLABS_CLARA_TOOL_BEARER_SECRET_ID>"
+          "secret_id": "<ELEVENLABS_VICTORIA_TOOL_BEARER_SECRET_ID>"
         }
       },
       "request_body_schema": {
@@ -65,7 +65,7 @@
                 },
                 "product_handle": {
                   "type": "string",
-                  "description": "Handle exacto devuelto por buscar_productos_shopify. Omitir si el paso no usa un producto Beta Skintech validado."
+                  "description": "Handle exacto devuelto por buscar_productos_velora. Omitir si el paso no usa un producto Vélora validado."
                 }
               },
               "required": ["moment", "order", "instruction"]

@@ -1,0 +1,28 @@
+{
+  "tool_config": {
+    "type": "webhook",
+    "name": "buscar_productos_velora",
+    "description": "Busca productos reales y publicados de Vélora. Usar antes de recomendar, describir o enlazar cualquier producto. Si no devuelve resultados, no inventar productos ni URLs.",
+    "response_timeout_secs": 10,
+    "api_schema": {
+      "url": "https://DOMINIO-DE-VICTORIA.example/api/agent-tools/shopify-products",
+      "method": "POST",
+      "content_type": "application/json",
+      "request_headers": {
+        "Authorization": {
+          "secret_id": "<ELEVENLABS_VICTORIA_TOOL_BEARER_SECRET_ID>"
+        }
+      },
+      "request_body_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Necesidad o producto expresado por la persona, seguido de 1 a 3 sinónimos breves en español para compararlos con las etiquetas del catálogo. Ejemplo: piel opaca apagada luminosidad manchas."
+          }
+        },
+        "required": ["query"]
+      }
+    }
+  }
+}

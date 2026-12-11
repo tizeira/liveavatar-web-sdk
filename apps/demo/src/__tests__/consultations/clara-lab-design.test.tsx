@@ -33,7 +33,7 @@ describe("Clara LAB presentation contracts", () => {
       />,
     );
     expect(html).toContain("Hola, Ana.");
-    expect(html.indexOf("Hablar con Clara")).toBeLessThan(
+    expect(html.indexOf("Hablar con Victoria")).toBeLessThan(
       html.indexOf("Mi rutina guardada"),
     );
     expect(html.match(/Mi rutina guardada/g)).toHaveLength(1);
@@ -64,7 +64,7 @@ describe("Clara LAB presentation contracts", () => {
         onStartCall={async () => {}}
       />,
     );
-    expect(html).toContain("Hablar con Clara");
+    expect(html).toContain("Hablar con Victoria");
     expect(html).not.toContain("Activa tu micrófono");
   });
 
@@ -145,9 +145,9 @@ describe("Clara LAB presentation contracts", () => {
     const html = renderToStaticMarkup(
       <ShopifyVerificationStates state="invalid_token" />,
     );
-    expect(html).toContain('href="https://betaskintech.com/account"');
+    expect(html).toContain('href="https://17eqcp-x1.myshopify.com/account"');
     expect(html).toContain("No pudimos validar tu acceso");
-    expect(html).not.toContain("Hablar con Clara");
+    expect(html).not.toContain("Hablar con Victoria");
   });
 
   it("keeps a persisted routine visible while its summary and release are pending", () => {

@@ -36,6 +36,8 @@ import { releaseConsultation } from "../consultations/release";
 import { pollConsultationResult } from "../consultations/poll-result";
 import { ClaraFlowDiagnosticEvent } from "../liveavatar/flow-diagnostics";
 import styles from "./ClaraVoiceAgent.module.css";
+import { ASSISTANT_NAME, BRAND_MARK, STORE_NAME, STORE_URL } from "../brand";
+import { WhatsAppHandoff } from "./WhatsAppHandoff";
 import { SavedRoutinePanel, SavedRoutineStatus } from "./SavedRoutinePanel";
 import { ShopifyVerificationStates } from "./ShopifyVerificationStates";
 
@@ -93,10 +95,10 @@ const BrandMark: React.FC<{ dark?: boolean; className?: string }> = ({
 }) => (
   <div
     className={`${styles.brand} ${styles.display} ${dark ? styles.brandOnDark : ""} ${className}`}
-    aria-label="Beta Skintech"
+    aria-label={STORE_NAME}
   >
-    <span className={styles.brandBeta}>BETA</span>
-    <span className={styles.brandSkintech}>SKINTECH</span>
+    <span className={styles.brandPrimary}>{BRAND_MARK.primary}</span>
+    <span className={styles.brandSecondary}>{BRAND_MARK.secondary}</span>
   </div>
 );
 
@@ -105,7 +107,7 @@ const ClaraPortrait: React.FC<{ compact?: boolean }> = ({
 }) => (
   // eslint-disable-next-line @next/next/no-img-element
   <img
-    src="/clara-avatar.png"
+    src="/assistant-avatar.png"
     alt=""
     width={compact ? 138 : 102}
     height={compact ? 138 : 102}
@@ -333,9 +335,13 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
           </>
         ) : (
           <>
-            <p className={styles.eyebrow}>Clara / Asesoría personal</p>
+            <p className={styles.eyebrow}>
+              {ASSISTANT_NAME} / Asesoría personal
+            </p>
             <p className={styles.greeting}>
-              {displayName ? `Hola, ${displayName}.` : "Hola, soy Clara."}
+              {displayName
+                ? `Hola, ${displayName}.`
+                : `Hola, soy ${ASSISTANT_NAME}.`}
             </p>
             <h1 tabIndex={-1} className={`${styles.title} ${styles.display}`}>
               Tu cuidado,
@@ -359,14 +365,14 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
           disabled={isLoading || isRateLimited}
         >
           {isLoading
-            ? "Conectando con Clara…"
+            ? `Conectando con ${ASSISTANT_NAME}…`
             : isRateLimited
               ? `Intenta de nuevo en ${rateLimitCountdown}s`
               : showPermission
                 ? permissionDenied
                   ? "Volver a pedir permiso"
                   : "Permitir micrófono"
-                : "Hablar con Clara"}
+                : `Hablar con ${ASSISTANT_NAME}`}
         </button>
         {!showPermission && (
           <p className={styles.actionNote}>
@@ -424,7 +430,7 @@ const ConnectingScreen: React.FC = () => {
           <ClaraPortrait compact />
         </div>
         <p className={`${styles.connectingLabel} ${styles.display}`}>
-          Conectando con Clara…
+          Conectando con {ASSISTANT_NAME}…
         </p>
         <div className={styles.progressTrack} aria-hidden="true">
           <div className={styles.progressBar} />
@@ -1142,7 +1148,7 @@ const ConnectedSession: React.FC<ConnectedSessionProps> = ({
             {elapsedLabel}
           </div>
           <BrandMark dark className={styles.callBrand} />
-          <span aria-hidden="true" />
+          <WhatsAppHandoff variant="pill" />
         </div>
 
         <div className={styles.videoFrame}>
@@ -1353,7 +1359,7 @@ const RoutineProductCard: React.FC<{ product: ClaraCatalogProduct }> = ({
           />
         ) : (
           <span className={styles.productImageFallback} aria-hidden="true">
-            BETA
+            {BRAND_MARK.primary}
           </span>
         )}
       </div>
@@ -1539,7 +1545,7 @@ export const SessionRecap: React.FC<SessionRecapProps> = ({
               className={styles.primaryButton}
               onClick={onTalkAgain}
             >
-              Volver a hablar con Clara
+              Volver a hablar con {ASSISTANT_NAME}
             </button>
           </div>
         </div>
@@ -1553,7 +1559,7 @@ export const SessionRecap: React.FC<SessionRecapProps> = ({
         <BrandMark className={styles.topBrand} />
         <p className={styles.eyebrow}>Consulta finalizada</p>
         <h1 tabIndex={-1} className={`${styles.recapTitle} ${styles.display}`}>
-          Tu conversación con Clara
+          Tu conversación con {ASSISTANT_NAME}
         </h1>
         <p className={styles.recapMeta}>Hoy · {minutes} min</p>
         {releaseState === "releasing" && (
@@ -1613,7 +1619,9 @@ export const SessionRecap: React.FC<SessionRecapProps> = ({
                 : onTalkAgain()
             }
           >
-            {hasRoutine ? "Ver mi rutina" : "Hablar nuevamente con Clara"}
+            {hasRoutine
+              ? "Ver mi rutina"
+              : `Hablar nuevamente con ${ASSISTANT_NAME}`}
           </button>
           {!hasRoutine && onViewSavedRoutine && (
             <button
@@ -1626,18 +1634,19 @@ export const SessionRecap: React.FC<SessionRecapProps> = ({
           )}
           <a
             className={styles.secondaryButton}
-            href="https://betaskintech.com"
+            href={STORE_URL}
             rel="noreferrer"
           >
             Volver a la tienda
           </a>
+          <WhatsAppHandoff />
           {hasRoutine && (
             <button
               type="button"
               className={styles.textButton}
               onClick={onTalkAgain}
             >
-              Hablar otra vez con Clara
+              Hablar otra vez con {ASSISTANT_NAME}
             </button>
           )}
         </div>
@@ -1677,7 +1686,7 @@ const designPreviewResult: ClaraConsultationResult = {
         frequency: "Todos los días",
         product: {
           id: "demo-radiance",
-          title: "iD Radiance",
+          title: "Sérum Iluminador Vitamina C",
           handle: "demo-radiance",
           url: "#producto-demo",
           imageUrl: null,
@@ -1696,7 +1705,7 @@ const designPreviewResult: ClaraConsultationResult = {
         instruction: "Aplica tu hidratante en rostro y cuello.",
         product: {
           id: "demo-hidra",
-          title: "Beta Hidra",
+          title: "Crema Hidratante Ligera",
           handle: "demo-hidra",
           url: "#producto-demo",
           imageUrl: null,
@@ -1725,8 +1734,8 @@ export function ClaraDesignPreview({
     return (
       <main className={`${styles.shell} ${styles.previewBoard}`}>
         <header>
-          <p className={styles.eyebrow}>Beta Skintech / Dirección visual</p>
-          <h1 className={styles.recapTitle}>Clara. Diseño Lab.</h1>
+          <p className={styles.eyebrow}>{STORE_NAME} / Dirección visual</p>
+          <h1 className={styles.recapTitle}>{ASSISTANT_NAME}. Diseño Lab.</h1>
           <p className={styles.recapMeta}>
             Demo local con datos de ejemplo. No inicia llamadas ni guarda
             cambios.
@@ -1739,14 +1748,14 @@ export function ClaraDesignPreview({
           <section>
             <h2 className={styles.eyebrow}>01 / Inicio</h2>
             <iframe
-              title="Inicio móvil de Clara"
+              title={`Inicio móvil de ${ASSISTANT_NAME}`}
               src="?design_preview=welcome"
             />
           </section>
           <section>
             <h2 className={styles.eyebrow}>02 / Mi rutina</h2>
             <iframe
-              title="Rutina móvil de Clara"
+              title={`Rutina móvil de ${ASSISTANT_NAME}`}
               src="?design_preview=routine"
             />
           </section>
@@ -1805,14 +1814,14 @@ export function ClaraDesignPreview({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className={styles.previewPortrait}
-                src="/clara-avatar.png"
-                alt="Vista de ejemplo de Clara, sin videollamada activa"
+                src="/assistant-avatar.png"
+                alt={`Vista de ejemplo de ${ASSISTANT_NAME}, sin videollamada activa`}
               />
             </div>
             <div className={styles.callHeader}>
               <div className={styles.timerPill}>02:14</div>
               <BrandMark dark className={styles.callBrand} />
-              <span />
+              <WhatsAppHandoff variant="pill" />
             </div>
             <div className={styles.statusWrap}>
               <span className={styles.statusPill}>
@@ -1997,7 +2006,7 @@ export const ClaraVoiceAgent: React.FC<ClaraVoiceAgentProps> = ({
               description:
                 res.status === 409
                   ? "Finalizá la conversación abierta o esperá unos minutos para volver a intentar."
-                  : `Podés iniciar hasta tres conversaciones por hora. Volvé a intentar en ${Math.ceil(retryAfter / 60)} min.`,
+                  : `Puedes iniciar hasta tres conversaciones por hora. Vuelve a intentar en ${Math.ceil(retryAfter / 60)} min.`,
               duration: 5000,
             },
           );

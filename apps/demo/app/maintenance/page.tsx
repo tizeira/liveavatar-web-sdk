@@ -33,7 +33,7 @@ export default function MaintenancePage() {
             Demo en actualización
           </CardTitle>
           <CardDescription className="text-gray-600 mt-2">
-            Estamos mejorando la experiencia de Clara para ti
+            Estamos mejorando la experiencia de Victoria para ti
           </CardDescription>
         </CardHeader>
 

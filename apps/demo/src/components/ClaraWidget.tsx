@@ -237,8 +237,8 @@ const LandingScreen: React.FC<LandingScreenProps> = ({
         <div className="avatar-ring-ios mx-auto mb-6">
           <div className="h-20 w-20 rounded-full bg-gradient-to-br from-neutral-100 to-neutral-200 flex items-center justify-center overflow-hidden p-3 border border-white/40">
             <Image
-              src="/images/clara-logo.png"
-              alt="Clara Logo"
+              src="/assistant-avatar.png"
+              alt="Victoria"
               width={80}
               height={80}
               className="w-full h-full object-contain"

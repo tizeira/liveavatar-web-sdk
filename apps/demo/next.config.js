@@ -1,3 +1,14 @@
+// Dominio propio de la tienda (si lo hay), para permitir que embeba la app.
+// Los dominios *.myshopify.com ya están permitidos más abajo.
+function storeOrigin() {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_STORE_URL || "").origin;
+  } catch {
+    return "";
+  }
+}
+const STORE_ORIGIN = storeOrigin();
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Transpile internal workspace packages
@@ -27,16 +38,18 @@ const nextConfig = {
               "img-src 'self' data: blob: https://*.heygen.com https://*.liveavatar.com https://*.livekit.cloud https://cdn.shopify.com https://*.shopifycdn.com",
               "media-src 'self' blob: https://*.heygen.com https://*.liveavatar.com wss://*.livekit.cloud",
               "connect-src 'self' https://*.heygen.com https://*.liveavatar.com https://api.elevenlabs.io wss://*.elevenlabs.io https://api.openai.com https://*.livekit.cloud wss://*.livekit.cloud wss://*.heygen.io https://*.heygen.io",
-              // Allow embedding from Shopify (myshopify.com, shopify.com) and custom domain (betaskintech.com)
-              "frame-ancestors 'self' https://*.myshopify.com https://*.shopify.com https://admin.shopify.com https://betaskintech.com https://*.betaskintech.com http://localhost:*",
+              // Allow embedding from Shopify (myshopify.com, shopify.com) and the store's own domain
+              `frame-ancestors 'self' https://*.myshopify.com https://*.shopify.com https://admin.shopify.com ${STORE_ORIGIN} http://localhost:*`.replace(
+                /\s+/g,
+                " ",
+              ),
               "worker-src 'self' blob:",
             ].join("; "),
           },
           // Permissions Policy for microphone access in iframes
           {
             key: "Permissions-Policy",
-            value:
-              'microphone=(self "https://*.myshopify.com" "https://*.shopify.com" "https://betaskintech.com")',
+            value: `microphone=(self "https://*.myshopify.com" "https://*.shopify.com"${STORE_ORIGIN ? ` "${STORE_ORIGIN}"` : ""})`,
           },
           // X-Frame-Options removed - CSP frame-ancestors takes precedence
           // Some browsers need this for compatibility

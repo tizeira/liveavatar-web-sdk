@@ -18,6 +18,7 @@ import {
 import { NextRequest } from "next/server";
 import { rateLimitByEndpoint } from "@/src/lib/rate-limit";
 import { logger } from "@/src/lib/logger/secure-logger";
+import { ASSISTANT_NAME } from "@/src/brand";
 import { randomBytes, randomUUID } from "node:crypto";
 import { getRecentClaraConversationMemory } from "@/src/consultations/repository";
 import type { ClaraConversationMemory } from "@/src/consultations/types";
@@ -215,6 +216,20 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (!avatarId) {
+    logger.error("[HEYGEN] Avatar ID not configured", null, {
+      route: "/api/start-custom-session",
+      deviceType,
+    });
+    return new Response(
+      JSON.stringify({
+        error: "Avatar not configured",
+        code: "HEYGEN_AVATAR_ID_MISSING",
+      }),
+      { status: 500, headers: { "Content-Type": "application/json" } },
+    );
+  }
+
   if (!HEYGEN_ELEVENLABS_SECRET_ID) {
     logger.error("[HEYGEN] HEYGEN_ELEVENLABS_SECRET_ID not configured", null, {
       route: "/api/start-custom-session",
@@ -242,7 +257,7 @@ export async function POST(request: NextRequest) {
           : 503;
     const message =
       reservation.reason === "active_session"
-        ? "Ya hay una conversación de Clara activa para este comprador."
+        ? `Ya hay una conversación de ${ASSISTANT_NAME} activa para este comprador.`
         : reservation.reason === "start_limit"
           ? "Alcanzaste el máximo de tres conversaciones por hora."
           : "El control de acceso está temporalmente fuera de servicio.";

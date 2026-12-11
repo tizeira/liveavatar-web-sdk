@@ -5,9 +5,9 @@ import { Toaster } from "sonner";
 import { OutageBanner } from "../src/components/OutageBanner";
 
 export const metadata: Metadata = {
-  title: "Clara - Tu Asesora de Skincare | Beta Skin Tech",
+  title: "Victoria - Tu asesora de cuidado de la piel | Vélora",
   description:
-    "Clara es tu asistente virtual de skincare. Obtiene recomendaciones personalizadas para el cuidado de tu piel.",
+    "Victoria es la asesora virtual de Vélora. Te acompaña a usar tus productos y a armar tu rutina de cuidado de la piel.",
 };
 
 export const viewport: Viewport = {

@@ -65,7 +65,7 @@ export default function LoginPage() {
             </span>
           </div>
           <CardTitle className="text-2xl font-bold text-neutral-800">
-            Welcome to Clara
+            Te damos la bienvenida a Victoria
           </CardTitle>
           <CardDescription className="text-neutral-600">
             Sign in to access your AI voice assistant
@@ -91,7 +91,7 @@ export default function LoginPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="demo@clara.ai"
+                placeholder="demo@velora.test"
                 className="h-11 border-neutral-300 focus:border-neutral-500 focus:ring-neutral-500"
                 required
                 disabled={isLoading}

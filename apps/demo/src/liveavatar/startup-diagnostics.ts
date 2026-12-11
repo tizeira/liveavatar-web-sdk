@@ -9,6 +9,8 @@ import { VoiceChatState } from "@heygen/liveavatar-web-sdk";
 export const STARTUP_METADATA_TIMEOUT_MS = 8_000;
 export const STARTUP_GREETING_TIMEOUT_MS = 15_000;
 const MAX_STARTUP_DIAGNOSTICS = 32;
+// Host de QA con dominio propio (los previews de Vercel ya se detectan solos).
+const QA_HOSTNAME = (process.env.NEXT_PUBLIC_QA_HOSTNAME || "").trim();
 
 export enum ClaraStartupDiagnosticEvent {
   METADATA_MISSING_TIMEOUT = "metadata_missing_timeout",
@@ -268,7 +270,7 @@ export function shouldEnableClaraStartupDiagnostics(input?: {
   return (
     vercelEnv === "preview" ||
     nodeEnv !== "production" ||
-    hostname === "testers.betaskintech.com"
+    (!!QA_HOSTNAME && hostname === QA_HOSTNAME)
   );
 }
 

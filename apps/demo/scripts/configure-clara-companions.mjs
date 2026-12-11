@@ -3,14 +3,19 @@ const namespace = "custom";
 const companionProductsKey = "clara_companion_products";
 const companionConditionKey = "clara_companion_condition";
 const condition = "if_no_moisturizer";
-const companionHandle = "beta-cream-ultra-hydrating-facial-universal";
-const treatmentHandles = [
-  "beta-hacker-id-longevity",
-  "beta-hacker-id-structure",
-  "beta-hacker-id-radiance",
-  "beta-hacker-id-balance",
-  "beta-hacker-id-cell-reset",
-];
+// Los handles dependen del catálogo de cada tienda, así que van por variable:
+//   COMPANION_HANDLE=crema-hidratante-ligera \
+//   TREATMENT_HANDLES=serum-iluminador-vitamina-c \
+//   node scripts/configure-clara-companions.mjs [--apply]
+const companionHandle = (process.env.COMPANION_HANDLE || "").trim();
+const treatmentHandles = (process.env.TREATMENT_HANDLES || "")
+  .split(",")
+  .map((handle) => handle.trim())
+  .filter(Boolean);
+
+if (!companionHandle || !treatmentHandles.length) {
+  throw new Error("Set COMPANION_HANDLE and TREATMENT_HANDLES");
+}
 
 const apply = process.argv.includes("--apply");
 const storeDomain = process.env.SHOPIFY_STORE_DOMAIN;
@@ -128,7 +133,7 @@ const definitions = [
     namespace,
     key: companionProductsKey,
     description:
-      "Productos complementarios verificados que Clara puede recomendar.",
+      "Productos complementarios verificados que la asesora puede recomendar.",
     type: "list.product_reference",
     ownerType: "PRODUCT",
   },

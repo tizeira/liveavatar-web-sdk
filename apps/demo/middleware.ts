@@ -34,7 +34,7 @@ export default auth(async (req) => {
       "/favicon.ico",
       "/icon.png",
       "/apple-icon.png",
-      "/clara-avatar.png",
+      "/assistant-avatar.png",
       "/images",
       "/backgrounds",
     ];
@@ -101,7 +101,7 @@ export default auth(async (req) => {
     pathname.startsWith("/login") ||
     pathname.startsWith("/api/auth") ||
     pathname.startsWith("/maintenance") ||
-    pathname === "/clara-avatar.png"
+    pathname === "/assistant-avatar.png"
   ) {
     // If already logged in and trying to access login, redirect to home
     if (pathname === "/login" && session) {

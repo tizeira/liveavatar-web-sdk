@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import type { ClaraSavedRoutine } from "../consultations/types";
 import styles from "./ClaraVoiceAgent.module.css";
+import { ASSISTANT_NAME, STORE_NAME } from "../brand";
 
 export type SavedRoutineResponse = ClaraSavedRoutine;
 
@@ -80,12 +81,12 @@ export function SavedRoutineStatus({
   return (
     <div className={styles.recapScreen}>
       <div className={styles.recapInner}>
-        <p className={styles.eyebrow}>Beta Skintech / Tu cuidado diario</p>
+        <p className={styles.eyebrow}>{STORE_NAME} / Tu cuidado diario</p>
         <h1 className={styles.recapTitle}>Mi rutina guardada</h1>
         <p className={styles.recapText} role={error ? "alert" : "status"}>
           {error ||
             (loaded
-              ? "Aún no tienes una rutina guardada. Acuérdala con Clara y confirma que quieres guardarla."
+              ? `Aún no tienes una rutina guardada. Acuérdala con ${ASSISTANT_NAME} y confirma que quieres guardarla.`
               : "Buscando tu rutina guardada…")}
         </p>
         <div className={styles.recapActions}>

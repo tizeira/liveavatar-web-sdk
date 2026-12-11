@@ -8,7 +8,7 @@ import bcrypt from "bcryptjs";
 const DEMO_USERS = [
   {
     id: "1",
-    email: "demo@clara.ai",
+    email: "demo@velora.test",
     name: "Demo User",
     // Password: demo123
     passwordHash:
@@ -16,7 +16,7 @@ const DEMO_USERS = [
   },
   {
     id: "2",
-    email: "tester@betaskintech.com",
+    email: "tester@velora.test",
     name: "Tester",
     // Password: clara2024
     passwordHash:

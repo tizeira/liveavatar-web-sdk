@@ -9,6 +9,7 @@
  */
 import type { ElevenLabsAgentSession } from "@heygen/liveavatar-web-sdk";
 import type { ClaraConversationMemory } from "@/src/consultations/types";
+import { AGENT_TOOL_SAVE_ROUTINE } from "@/src/brand";
 
 export const ARGENTINA_TIME_ZONE = "America/Argentina/Buenos_Aires";
 type Clock = () => Date;
@@ -37,7 +38,7 @@ export function formatArgentinaDate(date: Date): string {
 
 /** Exact consultation clock plus the local calendar the agent should use. */
 export function formatConsultationTime(now: Date): string {
-  return `Contexto temporal de esta consulta: instante exacto ISO UTC ${now.toISOString()}. En ${ARGENTINA_TIME_ZONE} es ${formatArgentinaDate(now)}. Interpretá hoy, ayer y las fechas relativas con ese calendario local.`;
+  return `Contexto temporal de esta consulta: instante exacto ISO UTC ${now.toISOString()}. En ${ARGENTINA_TIME_ZONE} es ${formatArgentinaDate(now)}. Interpreta hoy, ayer y las fechas relativas con ese calendario local.`;
 }
 
 /**
@@ -105,7 +106,7 @@ function buildCustomerContext(context: CustomerContext): string {
   const parts: string[] = [formatConsultationTime(now)];
 
   if (context.firstName) {
-    parts.push(`La cliente se llama ${context.firstName}.`);
+    parts.push(`La persona se llama ${context.firstName}.`);
   }
 
   if (context.skinType) {
@@ -152,13 +153,13 @@ function buildCustomerContext(context: CustomerContext): string {
       .filter(Boolean);
     if (memories.length) {
       parts.push(
-        `Antecedentes de conversaciones previas, de la más reciente a la más antigua: ${memories.join(" | ")}. Reconocé con naturalidad que ya conversaron y preguntá cómo le resultó la recomendación anterior. No afirmes que siguió la rutina ni que obtuvo resultados.`,
+        `Antecedentes de conversaciones previas, de la más reciente a la más antigua: ${memories.join(" | ")}. Reconoce con naturalidad que ya conversaron e invítala a contarte cómo le resultó la recomendación anterior. No afirmes que siguió la rutina ni que obtuvo resultados.`,
       );
     }
   }
 
   parts.push(
-    "No llames a la fecha de esta consulta una actualización de rutina ni inventes un historial de versiones. La memoria no prueba que una rutina se haya guardado o actualizado en esta consulta. Solo después de una confirmación explícita de la clienta, usá la herramienta guardar_rutina_clara_memoria_qa para guardar; no guardes automáticamente. No afirmes que se guardó ni que se actualizó hasta recibir saved:true de esa herramienta en esta consulta.",
+    `No llames a la fecha de esta consulta una actualización de rutina ni inventes un historial de versiones. La memoria no prueba que una rutina se haya guardado o actualizado en esta consulta. Solo después de una confirmación explícita de la persona, usa la herramienta ${AGENT_TOOL_SAVE_ROUTINE} para guardar; no guardes automáticamente. No afirmes que se guardó ni que se actualizó hasta recibir saved:true de esa herramienta en esta consulta.`,
   );
 
   if (parts.length === 0) {

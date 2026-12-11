@@ -41,7 +41,8 @@ const REQUIRED_RELEASE_GATES = [
   "voicePostCallQa",
   "mobileDesktopQa",
 ];
-const APPROVED_PRODUCTION_DOMAIN = "clara.betaskintech.com";
+// Dominio de producción aprobado para esta instancia, p. ej. victoria.velora.example
+const APPROVED_PRODUCTION_DOMAIN = (process.env.PRODUCTION_DOMAIN || "").trim();
 
 function productionEnvironmentNames() {
   const command =
@@ -133,6 +134,8 @@ function releaseManifest() {
   );
   if (!argument)
     return { errors: ["Pass --manifest=<release-manifest.json>."] };
+  if (!APPROVED_PRODUCTION_DOMAIN)
+    return { errors: ["Set PRODUCTION_DOMAIN to the approved domain."] };
   try {
     readReleaseManifest(argument.slice("--manifest=".length), {
       currentSha: currentCommitSha(),

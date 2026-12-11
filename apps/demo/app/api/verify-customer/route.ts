@@ -22,6 +22,7 @@ import type {
   VerifyCustomerResponse,
 } from "@/src/shopify";
 import { rateLimitByEndpoint } from "@/src/lib/rate-limit";
+import { ASSISTANT_NAME, STORE_NAME } from "@/src/brand";
 
 // Basic email validation regex
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -146,8 +147,7 @@ export async function POST(request: NextRequest) {
           hasOrders: false,
           customer: null,
           error: "SHOPIFY_PLAN_LIMITED",
-          message:
-            "Por favor accede a Clara desde tu cuenta en la tienda BetaSkintech",
+          message: `Por favor accede a ${ASSISTANT_NAME} desde tu cuenta en la tienda ${STORE_NAME}`,
         },
         { status: 403 },
       );

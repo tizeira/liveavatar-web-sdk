@@ -9,6 +9,13 @@ import {
   XCircle,
 } from "lucide-react";
 import styles from "./ClaraVoiceAgent.module.css";
+import {
+  ASSISTANT_NAME,
+  BRAND_MARK,
+  STORE_ACCOUNT_URL,
+  STORE_NAME,
+  STORE_URL,
+} from "../brand";
 
 export type PageState =
   | "loading"
@@ -34,10 +41,10 @@ interface ShopifyVerificationStatesProps {
 const Brand = () => (
   <div
     className={`${styles.brand} ${styles.display} ${styles.topBrand}`}
-    aria-label="Beta Skintech"
+    aria-label={STORE_NAME}
   >
-    <span className={styles.brandBeta}>BETA</span>
-    <span className={styles.brandSkintech}>SKINTECH</span>
+    <span className={styles.brandPrimary}>{BRAND_MARK.primary}</span>
+    <span className={styles.brandSecondary}>{BRAND_MARK.secondary}</span>
   </div>
 );
 
@@ -64,7 +71,7 @@ export function ShopifyVerificationStates({
             Preparando tu acceso…
           </h1>
           <p className={styles.subtitle}>
-            Estamos validando tu cuenta de Beta Skintech.
+            Estamos validando tu cuenta de {STORE_NAME}.
           </p>
         </main>
       </div>
@@ -75,34 +82,34 @@ export function ShopifyVerificationStates({
     no_orders: {
       icon: <ShoppingBag size={34} />,
       title: `Hola${customerData?.firstName ? `, ${customerData.firstName}` : ""}`,
-      body: "Para conversar con Clara necesitás tener al menos una compra en Beta Skintech.",
-      note: "Después de tu primera compra, Clara podrá usar el producto como contexto para orientarte mejor.",
+      body: `Para conversar con ${ASSISTANT_NAME} necesitas tener al menos una compra en ${STORE_NAME}.`,
+      note: `Después de tu primera compra, ${ASSISTANT_NAME} podrá usar el producto como contexto para orientarte mejor.`,
       action: "Ir a la tienda",
-      href: "https://betaskintech.com",
+      href: STORE_URL,
     },
     invalid_token: {
       icon: <XCircle size={34} />,
       title: "No pudimos validar tu acceso",
-      body: "El enlace puede haber vencido o no ser válido. Volvé a entrar a Clara desde tu cuenta en la tienda.",
+      body: `El enlace puede haber vencido o no ser válido. Vuelve a entrar a ${ASSISTANT_NAME} desde tu cuenta en la tienda.`,
       note: "Tus datos no fueron enviados a la conversación.",
       action: "Ir a mi cuenta",
-      href: "https://betaskintech.com/account",
+      href: STORE_ACCOUNT_URL,
     },
     error: {
       icon: <AlertCircle size={34} />,
       title: "No pudimos conectarnos",
-      body: "Ocurrió un problema temporal mientras preparábamos tu acceso a Clara.",
-      note: "Podés volver a intentarlo sin perder tu acceso.",
+      body: `Ocurrió un problema temporal mientras preparábamos tu acceso a ${ASSISTANT_NAME}.`,
+      note: "Puedes volver a intentarlo sin perder tu acceso.",
       action: "Volver a intentar",
       href: null,
     },
     maintenance: {
       icon: <Wrench size={34} />,
-      title: "Clara está en mantenimiento",
+      title: `${ASSISTANT_NAME} está en mantenimiento`,
       body: "Estamos haciendo mejoras para que la conversación sea más estable.",
-      note: "Volvé a intentarlo en unos minutos.",
+      note: "Vuelve a intentarlo en unos minutos.",
       action: "Volver a la tienda",
-      href: "https://betaskintech.com",
+      href: STORE_URL,
     },
   }[state];
 

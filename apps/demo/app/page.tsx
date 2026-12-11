@@ -17,6 +17,12 @@ import {
 } from "@/src/lib/mock-data";
 import { buildShopifyAccessRequestBody } from "@/src/shopify/access-request";
 import labStyles from "../src/components/ClaraVoiceAgent.module.css";
+import {
+  ASSISTANT_NAME,
+  STORE_ACCOUNT_URL,
+  STORE_NAME,
+  TEST_USER_EMAILS,
+} from "@/src/brand";
 
 type PageState =
   | "loading"
@@ -199,7 +205,7 @@ export default function Home() {
           }
           setError(
             data.message ||
-              "Por favor accede a Clara desde tu cuenta en la tienda BetaSkintech",
+              `Por favor accede a ${ASSISTANT_NAME} desde tu cuenta en la tienda ${STORE_NAME}`,
           );
           setPageState("shopify_redirect");
           return;
@@ -258,9 +264,9 @@ export default function Home() {
     // query in production, and no external avatar session is created.
     if (process.env.NODE_ENV !== "production" && params.has("design_preview")) {
       setCustomerData({
-        firstName: "Ivan",
+        firstName: "Ana",
         ordersCount: 1,
-        lastOrderProduct: "Beta Hidra (demostración)",
+        lastOrderProduct: "Crema Hidratante Ligera (demostración)",
       });
       setPageState("verified");
       return;
@@ -350,7 +356,7 @@ export default function Home() {
 
     if (session?.user?.email) {
       // BYPASS: Test users skip Shopify verification
-      const testEmails = ["tester@betaskintech.com", "demo@clara.ai"];
+      const testEmails = TEST_USER_EMAILS;
       if (testEmails.includes(session.user.email)) {
         setCustomerData({
           firstName: session.user.name?.split(" ")[0] || "Tester",
@@ -417,15 +423,17 @@ export default function Home() {
     return (
       <div className={`${labStyles.shell} ${labStyles.lightScreen}`}>
         <div className={labStyles.centerContent}>
-          <p className={labStyles.eyebrow}>Beta Skintech / Clara</p>
+          <p className={labStyles.eyebrow}>
+            {STORE_NAME} / {ASSISTANT_NAME}
+          </p>
           <h1 className={labStyles.permissionTitle}>Accede desde la tienda</h1>
           <p className={labStyles.subtitle}>
             {error ||
-              "Para usar Clara, ingresa a tu cuenta en BetaSkintech y accede desde ahi."}
+              `Para usar ${ASSISTANT_NAME}, ingresa a tu cuenta en ${STORE_NAME} y accede desde allí.`}
           </p>
           <div className={labStyles.recapActions}>
             <a
-              href="https://betaskintech.com/account"
+              href={STORE_ACCOUNT_URL}
               target="_blank"
               rel="noopener noreferrer"
               className={labStyles.primaryButton}
@@ -443,11 +451,11 @@ export default function Home() {
                   d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
                 />
               </svg>
-              Ir a BetaSkintech
+              Ir a {STORE_NAME}
             </a>
           </div>
           <p className={labStyles.recapMeta}>
-            Una vez en tu cuenta, busca el enlace a Clara
+            Una vez en tu cuenta, busca el enlace a {ASSISTANT_NAME}
           </p>
         </div>
       </div>

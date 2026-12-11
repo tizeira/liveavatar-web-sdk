@@ -113,14 +113,14 @@ describe("sendCustomerContext - recent purchase", () => {
       clock: () => new Date("2026-06-01T12:00:00Z"),
     });
     expect(calls[0]).not.toContain("compra más reciente");
-    expect(calls[0]).toContain("guardar_rutina_clara_memoria_qa");
+    expect(calls[0]).toContain("guardar_rutina_velora");
     expect(calls[0]).toContain("saved:true");
   });
 
   it("personalizes with first name only", () => {
     const { session, calls } = makeFakeSession();
     sendCustomerContext(session, { firstName: "Ana" });
-    expect(calls[0]).toContain("La cliente se llama Ana.");
+    expect(calls[0]).toContain("La persona se llama Ana.");
     expect(calls[0]).not.toContain("apellido");
     expect(calls[0]).not.toContain("@");
   });
@@ -144,7 +144,7 @@ describe("sendCustomerContext - recent purchase", () => {
     expect(calls[0]).toContain("domingo");
     expect(calls[0]).toContain("ayer");
     expect(calls[0]).toContain("Beta Hidra");
-    expect(calls[0]).toContain("preguntá cómo le resultó");
+    expect(calls[0]).toContain("cómo le resultó la recomendación anterior");
     expect(calls[0]).toContain("saved:true");
     expect(calls[0]).not.toContain("Tizeira");
   });
@@ -186,7 +186,7 @@ describe("sendCustomerContext - recent purchase", () => {
       clock: () => new Date("2026-06-01T12:00:00Z"),
     });
 
-    expect(calls[0]).toContain("guardar_rutina_clara_memoria_qa");
+    expect(calls[0]).toContain("guardar_rutina_velora");
     expect(calls[0]).toContain("confirmación explícita");
     expect(calls[0]).toContain("saved:true");
     expect(calls[0]).not.toContain("Antecedentes de conversaciones previas");

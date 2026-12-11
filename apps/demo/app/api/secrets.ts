@@ -16,14 +16,14 @@ export const CHROMA_MIN_SATURATION =
 export const CHROMA_EDGE_SHARPNESS =
   Number(process.env.CHROMA_EDGE_SHARPNESS) || 10;
 
-// Custom background URLs — defaults to local images in public/backgrounds/
-// Override with env vars to use external CDN URLs
-export const CHROMA_BG_URL_DESKTOP =
-  process.env.CHROMA_BG_URL_DESKTOP || "/backgrounds/desktop.png";
-export const CHROMA_BG_URL_MOBILE =
-  process.env.CHROMA_BG_URL_MOBILE || "/backgrounds/mobile.png";
+// Custom background URLs for chroma key. No default image: without these the
+// avatar is shown over the page background.
+export const CHROMA_BG_URL_DESKTOP = process.env.CHROMA_BG_URL_DESKTOP || "";
+export const CHROMA_BG_URL_MOBILE = process.env.CHROMA_BG_URL_MOBILE || "";
 
 // Avatar IDs - Responsive configuration
+// No hay avatar por defecto: si falta la variable, la sesión falla con
+// HEYGEN_AVATAR_ID_MISSING en vez de mostrar el avatar de otra marca.
 // When CHROMA_KEY_ENABLED=true → use green-screen (no background) avatar IDs
 // When CHROMA_KEY_ENABLED=false → use avatars with pre-designed background
 
@@ -31,26 +31,22 @@ export const CHROMA_BG_URL_MOBILE =
 export const AVATAR_ID_MOBILE = CHROMA_KEY_ENABLED
   ? process.env.HEYGEN_AVATAR_ID_MOBILE_GREENSCREEN ||
     process.env.HEYGEN_AVATAR_ID_MOBILE ||
-    "65cca4cf-b7c8-4619-871f-84e2cf8b21d4"
-  : process.env.HEYGEN_AVATAR_ID_MOBILE ||
-    "65cca4cf-b7c8-4619-871f-84e2cf8b21d4";
+    ""
+  : process.env.HEYGEN_AVATAR_ID_MOBILE || "";
 
 // Desktop: Landscape aspect ratio (16:9)
 export const AVATAR_ID_DESKTOP = CHROMA_KEY_ENABLED
   ? process.env.HEYGEN_AVATAR_ID_DESKTOP_GREENSCREEN ||
     process.env.HEYGEN_AVATAR_ID_DESKTOP ||
-    "073b60a9-89a8-45aa-8902-c358f64d2852"
-  : process.env.HEYGEN_AVATAR_ID_DESKTOP ||
-    "073b60a9-89a8-45aa-8902-c358f64d2852";
+    ""
+  : process.env.HEYGEN_AVATAR_ID_DESKTOP || "";
 
 // Default fallback
 export const AVATAR_ID = AVATAR_ID_DESKTOP;
 
 // FULL MODE Customizations
-export const VOICE_ID =
-  process.env.HEYGEN_VOICE_ID || "864a26b8-bfba-4435-9cc5-1dd593de5ca7";
-export const CONTEXT_ID =
-  process.env.HEYGEN_CONTEXT_ID || "a467805d-524f-4435-a578-97ea76f446b1";
+export const VOICE_ID = process.env.HEYGEN_VOICE_ID || "";
+export const CONTEXT_ID = process.env.HEYGEN_CONTEXT_ID || "";
 export const LANGUAGE = process.env.HEYGEN_LANGUAGE || "es";
 
 // CUSTOM MODE Customizations

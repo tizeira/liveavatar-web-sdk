@@ -37,6 +37,13 @@ export async function POST(request: Request) {
   const avatarId =
     deviceType === "desktop" ? AVATAR_ID_DESKTOP : AVATAR_ID_MOBILE;
 
+  if (!avatarId || !VOICE_ID || !CONTEXT_ID) {
+    return new Response(
+      JSON.stringify({ error: "FULL mode avatar, voice or context not set" }),
+      { status: 500, headers: { "Content-Type": "application/json" } },
+    );
+  }
+
   try {
     const res = await fetch(`${API_URL}/v1/sessions/token`, {
       method: "POST",

@@ -114,7 +114,7 @@ test("rejects unapproved domains, duplicate tools, and unsafe tool paths", () =>
     () =>
       validateReleaseManifest(valid(), {
         ...options,
-        approvedDomain: "testers.betaskintech.com",
+        approvedDomain: "otro-dominio.example",
       }),
     /APPROVED_DOMAIN_MISMATCH/,
   );

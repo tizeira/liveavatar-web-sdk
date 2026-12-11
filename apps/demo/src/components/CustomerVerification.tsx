@@ -17,6 +17,7 @@ import { Separator } from "./ui/separator";
 import type { VerifyCustomerResponse } from "@/src/shopify";
 import type { CustomerData } from "@/src/liveavatar/types";
 import Image from "next/image";
+import { ASSISTANT_NAME, STORE_NAME, STORE_URL } from "@/src/brand";
 
 interface CustomerVerificationProps {
   onVerified: (customerData: CustomerData) => void;
@@ -116,8 +117,8 @@ export default function CustomerVerification({
             No hay una cuenta registrada con el email <strong>{email}</strong>.
           </p>
           <p className="text-gray-500 text-xs">
-            Si ya has comprado en Beta Skin Tech, asegurate de usar el mismo
-            email con el que realizaste tu compra.
+            Si ya has comprado en {STORE_NAME}, asegúrate de usar el mismo email
+            con el que realizaste tu compra.
           </p>
           <Button
             variant="outline"
@@ -152,7 +153,7 @@ export default function CustomerVerification({
             Debes realizar una compra primero
           </h3>
           <p className="text-gray-600 text-sm">
-            Clara es exclusiva para clientes de Beta Skin Tech.
+            {ASSISTANT_NAME} es exclusiva para clientes de {STORE_NAME}.
           </p>
           <p className="text-gray-500 text-xs">
             Visita nuestra tienda y realiza tu primera compra para acceder a tu
@@ -160,7 +161,7 @@ export default function CustomerVerification({
           </p>
           <div className="flex flex-col gap-2 mt-4">
             <Button
-              onClick={() => window.open("https://betaskintech.cl", "_blank")}
+              onClick={() => window.open(STORE_URL, "_blank")}
               className="bg-gradient-to-br from-neutral-600 via-neutral-700 to-neutral-800 hover:from-neutral-700 hover:to-neutral-900"
             >
               Ir a la tienda
@@ -204,7 +205,7 @@ export default function CustomerVerification({
               disabled={verificationState === "loading"}
             />
             <p className="text-xs text-gray-500">
-              Ingresa el email con el que compraste en Beta Skin Tech
+              Ingresa el email con el que compraste en {STORE_NAME}
             </p>
           </div>
 
@@ -314,15 +315,15 @@ export default function CustomerVerification({
           {/* Clara Logo/Branding */}
           <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-gradient-to-br from-neutral-100 to-neutral-200 flex items-center justify-center shadow-lg border border-white/50 overflow-hidden p-2">
             <Image
-              src="/images/clara-logo.png"
-              alt="Clara"
+              src="/assistant-avatar.png"
+              alt={ASSISTANT_NAME}
               width={64}
               height={64}
               className="w-full h-full object-contain"
             />
           </div>
           <CardTitle className="text-2xl font-bold text-neutral-900">
-            Bienvenida a Clara
+            Te damos la bienvenida a {ASSISTANT_NAME}
           </CardTitle>
           <CardDescription className="text-gray-500">
             Tu asistente personal de skincare

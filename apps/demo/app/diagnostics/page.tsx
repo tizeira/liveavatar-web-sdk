@@ -122,7 +122,7 @@ export default function DiagnosticsPage() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-neutral-900 mb-1">
-            Clara — Diagnóstico de servicios
+            Victoria — Diagnóstico de servicios
           </h1>
           <p className="text-sm text-neutral-500">
             Testea HeyGen, ElevenLabs y la base de datos de forma aislada
@@ -258,7 +258,7 @@ export default function DiagnosticsPage() {
             href="/"
             className="text-sm text-neutral-400 hover:text-neutral-700 transition-colors"
           >
-            ← Volver a Clara
+            ← Volver a Victoria
           </Link>
         </div>
       </div>

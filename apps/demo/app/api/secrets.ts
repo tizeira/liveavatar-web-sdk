@@ -71,4 +71,8 @@ export const HEYGEN_ELEVENLABS_SECRET_ID =
 export const SHOPIFY_STORE_DOMAIN = process.env.SHOPIFY_STORE_DOMAIN || "";
 export const SHOPIFY_ADMIN_ACCESS_TOKEN =
   process.env.SHOPIFY_ADMIN_ACCESS_TOKEN || "";
+// Dev Dashboard apps (Vélora): Admin tokens come from client credentials and
+// expire after 24h. When both are set they replace SHOPIFY_ADMIN_ACCESS_TOKEN.
+export const SHOPIFY_CLIENT_ID = process.env.SHOPIFY_CLIENT_ID || "";
+export const SHOPIFY_CLIENT_SECRET = process.env.SHOPIFY_CLIENT_SECRET || "";
 export const SHOPIFY_HMAC_SECRET = process.env.SHOPIFY_HMAC_SECRET || "";

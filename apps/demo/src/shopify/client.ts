@@ -3,10 +3,12 @@
  * GraphQL client for fetching customer data from Shopify
  */
 
+import { SHOPIFY_STORE_DOMAIN } from "@/app/api/secrets";
 import {
-  SHOPIFY_STORE_DOMAIN,
-  SHOPIFY_ADMIN_ACCESS_TOKEN,
-} from "@/app/api/secrets";
+  getShopifyAdminAccessToken,
+  hasShopifyAdminCredentials,
+  invalidateShopifyAdminAccessToken,
+} from "./admin-token";
 import {
   CUSTOMER_BY_EMAIL_QUERY,
   CUSTOMER_BY_ID_QUERY,
@@ -40,18 +42,32 @@ export async function shopifyGraphQL<T>(
   query: string,
   variables: Record<string, unknown>,
 ): Promise<T> {
-  if (!SHOPIFY_STORE_DOMAIN || !SHOPIFY_ADMIN_ACCESS_TOKEN) {
+  if (!SHOPIFY_STORE_DOMAIN || !hasShopifyAdminCredentials()) {
     throw new Error("Shopify API credentials not configured");
   }
 
-  const response = await fetch(getShopifyApiUrl(), {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Shopify-Access-Token": SHOPIFY_ADMIN_ACCESS_TOKEN,
-    },
-    body: JSON.stringify({ query, variables }),
-  });
+  const send = (accessToken: string) =>
+    fetch(getShopifyApiUrl(), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Shopify-Access-Token": accessToken,
+      },
+      body: JSON.stringify({ query, variables }),
+    });
+
+  const accessToken = await getShopifyAdminAccessToken();
+  let response = await send(accessToken);
+
+  // The token may have been revoked or expired early: get a new one and retry
+  // once. A static token cannot be renewed, so there is nothing to retry.
+  if (response.status === 401) {
+    invalidateShopifyAdminAccessToken(accessToken);
+    const freshToken = await getShopifyAdminAccessToken();
+    if (freshToken !== accessToken) {
+      response = await send(freshToken);
+    }
+  }
 
   if (!response.ok) {
     const errorText = await response.text();
@@ -457,5 +473,5 @@ export async function fetchCustomerPurchaseCountById(
  * Check if Shopify is properly configured
  */
 export function isShopifyConfigured(): boolean {
-  return Boolean(SHOPIFY_STORE_DOMAIN && SHOPIFY_ADMIN_ACCESS_TOKEN);
+  return Boolean(SHOPIFY_STORE_DOMAIN && hasShopifyAdminCredentials());
 }
